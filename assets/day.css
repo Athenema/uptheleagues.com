@@ -1,0 +1,147 @@
+/* Day: the game's look since 14 Nov 2026 (its app/constants/colors.ts `day`, pitch.ts and groundArt.ts), laid over the
+   Night this site was built in. Every rule here restates one of site.css's or the home page's own; take this file's
+   <link> out of the three pages and the site is Night again. To follow the visitor's setting instead, give each link
+   media="(prefers-color-scheme: light)". */
+
+:root {
+  color-scheme: light;
+  --bg: #f5f2ea;
+  --grass: #437441;
+  --stripe: #487845;
+  --shade: #2b4a31;
+  --quiet: #437441;
+  --surface: #fffdf8;
+  --surface2: #f4f0e7;
+  --ink: #1b1915;
+  /* words on the grass are white, the small line under them a pale green; a win and a title there are white and bold */
+  --text: #fff;
+  --muted: #e8f4ec;
+  --line: rgb(255 255 255 / 0.3);
+  --up: #fff;
+  --gold: #fff;
+  --sky: #fff;
+  --action: #f5bf2a;
+  --action-ledge: #a27e1c;
+}
+
+/* paper: a card, a tile and the sheet a document is read on take ink, and the colours that read on paper */
+.tile,
+.mini,
+.doc main,
+.toggle {
+  --text: #1b1915;
+  --muted: #6b645a;
+  --line: #e7e1d5;
+  --up: #15793a;
+  --gold: #9c6700;
+  --sky: #1f6fb2;
+  color: var(--text);
+}
+
+body {
+  background:
+    repeating-conic-gradient(from 180deg at 50% -400px, var(--stripe) 0deg 4.07deg, transparent 4.07deg 8.14deg),
+    var(--grass);
+}
+
+a {
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.lede,
+.doc p,
+.doc li,
+.facts dd {
+  color: var(--text);
+}
+
+/* the one action: gold on its own darker gold, a solid ledge and no shine */
+.button {
+  background: var(--action);
+  box-shadow: 0 4px 0 var(--action-ledge);
+  color: var(--ink);
+  /* the game's own button words: the condensed face, as the screens on this page show it */
+  font-stretch: 62%;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+}
+
+.button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--action-ledge);
+  filter: none;
+}
+
+footer {
+  border-top: 0;
+  background: var(--shade);
+}
+
+footer p {
+  color: var(--muted);
+}
+
+/* a document is read on paper, lifted off the grass */
+.doc main {
+  width: calc(100% - 24px);
+  margin-top: 28px;
+  margin-bottom: 40px;
+  padding-top: 28px;
+  padding-bottom: 36px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 4px 0 var(--shade);
+}
+
+/* the summary stands as the game's quoted line does: a green rule down its left edge */
+.doc .summary {
+  border-color: var(--line);
+  border-left: 3px solid var(--up);
+}
+
+/* the logo's words are white: its tiles stay grass */
+.media .tile {
+  border: 0;
+  background: var(--grass);
+}
+
+.media img {
+  border-color: var(--line);
+}
+
+/* the foot of every page ends on the game's logo as its launch screen stands it: the balloon over the name */
+footer img {
+  width: auto;
+  height: 164px;
+}
+
+@media (max-width: 719px) {
+  footer .wrap {
+    justify-content: center;
+    text-align: center;
+  }
+
+  footer img {
+    margin-top: 8px;
+  }
+
+  footer > .wrap > a:first-child,
+  footer > .wrap > img,
+  footer nav {
+    flex-basis: 100%;
+  }
+
+  footer nav {
+    justify-content: center;
+  }
+
+  footer img {
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 720px) {
+  footer img {
+    height: 190px;
+  }
+}
